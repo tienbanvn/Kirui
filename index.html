@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIRU SHOP - Shop Acc Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0a0f; --bg2:#0f0f1a; --bg3:#13131f;
+  --purple:#7c3aed; --pl:#a855f7;
+  --red:#e11d48; --rl:#fb7185;
+  --gold:#f59e0b; --green:#10b981;
+  --text:#e2e8f0; --dim:#94a3b8;
+  --border:rgba(124,58,237,0.3);
+  --glow:0 0 20px rgba(124,58,237,0.4);
+  --glow-r:0 0 20px rgba(225,29,72,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 20% 20%,rgba(124,58,237,0.07) 0%,transparent 60%),radial-gradient(ellipse 50% 30% at 80% 80%,rgba(225,29,72,0.05) 0%,transparent 60%);pointer-events:none;z-index:0;}
+.page{display:none;min-height:100vh;position:relative;z-index:1;}
+.page.active{display:block;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:60px;background:rgba(10,10,15,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:8px;cursor:pointer;}
+.logo-k{width:36px;height:36px;border-radius:50%;border:2px solid var(--purple);box-shadow:var(--glow);background:linear-gradient(135deg,var(--purple),var(--red));display:flex;align-items:center;justify-content:center;font-family:'Cinzel Decorative',serif;font-size:.85rem;color:#fff;font-weight:900;}
+.logo-text{font-family:'Cinzel Decorative',serif;font-size:1rem;font-weight:700;background:linear-gradient(135deg,var(--pl),var(--rl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;}
+.nav-links{display:flex;gap:1.2rem;list-style:none;}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:color .2s;}
+.nav-links a:hover{color:var(--pl);}
+.nav-actions{display:flex;gap:.6rem;align-items:center;}
+.wallet-chip{display:none;align-items:center;gap:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);border-radius:20px;padding:4px 12px;font-size:.85rem;font-weight:700;color:var(--gold);cursor:pointer;}
+.wallet-chip.show{display:flex;}
+
+/* HAMBURGER MENU */
+.hamburger-btn{position:relative;background:linear-gradient(135deg,var(--purple),var(--red));border:none;border-radius:8px;width:36px;height:36px;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:var(--glow);}
+.hamburger-btn.show{display:flex;}
+.hamburger-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:.6rem;font-weight:700;padding:1px 5px;border-radius:10px;min-width:16px;text-align:center;}
+.hamburger-dropdown{position:absolute;top:50px;right:1.5rem;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:.6rem;min-width:280px;box-shadow:0 8px 40px rgba(0,0,0,.5);z-index:500;display:none;animation:fadeUp .2s ease;}
+.hamburger-dropdown.open{display:block;}
+.h-section-title{font-size:.65rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase;padding:.4rem .5rem .2rem;}
+.h-item{display:flex;align-items:center;gap:.75rem;padding:.7rem .75rem;border-radius:8px;cursor:pointer;transition:background .15s;margin-bottom:2px;}
+.h-item:hover{background:rgba(124,58,237,.15);}
+.h-item-icon{font-size:1.1rem;width:24px;text-align:center;}
+.h-item-info{flex:1;}
+.h-item-name{font-weight:700;font-size:.88rem;color:var(--text);}
+.h-item-sub{font-size:.72rem;color:var(--dim);}
+.h-item-badge{background:var(--green);color:#fff;font-size:.65rem;font-weight:700;padding:1px 7px;border-radius:10px;}
+.h-item-badge.pending{background:var(--gold);color:#000;}
+.h-divider{height:1px;background:var(--border);margin:.4rem 0;}
+
+/* BUTTONS */
+.btn{padding:7px 18px;border:none;border-radius:6px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:1px;cursor:pointer;transition:all .2s;text-transform:uppercase;}
+.btn-outline{background:transparent;border:1px solid var(--purple);color:var(--pl);}
+.btn-outline:hover{background:var(--purple);color:#fff;box-shadow:var(--glow);}
+.btn-primary{background:linear-gradient(135deg,var(--purple),#5b21b6);color:#fff;box-shadow:var(--glow);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(124,58,237,.6);}
+.btn-red{background:linear-gradient(135deg,var(--red),#9f1239);color:#fff;}
+.btn-red:hover{transform:translateY(-1px);}
+.btn-green{background:linear-gradient(135deg,var(--green),#065f46);color:#fff;}
+.btn-green:hover{transform:translateY(-1px);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#b45309);color:#fff;}
+.btn-sm{padding:4px 10px;font-size:.75rem;}
+.btn-full{width:100%;padding:11px;font-size:.95rem;}
+.btn-lg{padding:11px 28px;font-size:.95rem;}
+
+/* FORMS */
+.form-group{margin-bottom:.9rem;}
+.form-group label{display:block;font-size:.75rem;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.12);}
+.form-group select option{background:var(--bg3);}
+.form-group textarea{resize:vertical;min-height:70px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+
+/* HOME */
+.hero{padding-top:60px;min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-left:1rem;padding-right:1rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,.15);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:.75rem;color:var(--pl);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.2rem;animation:fadeUp .5s ease both;}
+.hero h1{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,7vw,4.5rem);font-weight:900;line-height:1.1;background:linear-gradient(135deg,#fff 20%,var(--pl) 55%,var(--rl) 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:fadeUp .5s .1s ease both;margin-bottom:.8rem;}
+.hero p{font-size:1rem;color:var(--dim);max-width:480px;line-height:1.6;animation:fadeUp .5s .2s ease both;margin-bottom:1.8rem;}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .5s .3s ease both;}
+.stats-row{display:flex;gap:2.5rem;margin-top:3.5rem;animation:fadeUp .5s .4s ease both;flex-wrap:wrap;justify-content:center;}
+.stat-num{font-family:'Cinzel Decorative',serif;font-size:1.7rem;color:var(--pl);}
+.stat-label{font-size:.75rem;color:var(--dim);letter-spacing:1px;text-transform:uppercase;}
+
+/* CATEGORY TABS */
+.cat-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.cat-tab{padding:6px 16px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--dim);font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .2s;}
+.cat-tab.active{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:var(--glow);}
+
+/* SECTION */
+.section{padding:4rem 2rem;max-width:1200px;margin:0 auto;}
+.section-title{font-family:'Cinzel Decorative',serif;font-size:1.6rem;text-align:center;margin-bottom:.4rem;background:linear-gradient(135deg,var(--pl),var(--rl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.section-sub{text-align:center;color:var(--dim);margin-bottom:2rem;font-size:.85rem;letter-spacing:1px;}
+
+/* PRODUCT CARDS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;}
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .3s;position:relative;}
+.product-card:hover{transform:translateY(-3px);border-color:var(--purple);box-shadow:var(--glow);}
+.product-card.sold{opacity:.5;}
+.prod-badge{position:absolute;top:8px;right:8px;background:var(--red);color:#fff;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:1px;}
+.prod-badge.sold-b{background:#475569;}
+.prod-badge.hot{background:var(--red);}
+.prod-img{width:100%;height:140px;background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(225,29,72,.2));display:flex;align-items:center;justify-content:center;font-size:2.8rem;}
+.prod-body{padding:.9rem;}
+.prod-cat{font-size:.7rem;color:var(--pl);letter-spacing:1px;text-transform:uppercase;margin-bottom:.25rem;}
+.prod-name{font-weight:700;font-size:.95rem;margin-bottom:.2rem;}
+.prod-desc{font-size:.78rem;color:var(--dim);margin-bottom:.7rem;line-height:1.4;}
+.prod-footer{display:flex;align-items:center;justify-content:space-between;}
+.prod-price{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:.95rem;}
+
+/* AUTH */
+.auth-page{padding-top:60px;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:76px 1rem 2rem;}
+.auth-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;width:100%;max-width:400px;box-shadow:0 0 40px rgba(124,58,237,.12);animation:fadeUp .4s ease both;}
+.auth-title{font-family:'Cinzel Decorative',serif;font-size:1.2rem;text-align:center;background:linear-gradient(135deg,var(--pl),var(--rl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.2rem;}
+.auth-sub{text-align:center;color:var(--dim);font-size:.8rem;margin-bottom:1.5rem;}
+.tabs{display:flex;background:var(--bg3);border-radius:8px;padding:3px;margin-bottom:1.25rem;}
+.tab{flex:1;padding:7px;border:none;background:transparent;color:var(--dim);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;border-radius:6px;transition:all .2s;text-transform:uppercase;}
+.tab.active{background:var(--purple);color:#fff;box-shadow:var(--glow);}
+.divider{display:flex;align-items:center;gap:.8rem;margin:1rem 0;color:var(--dim);font-size:.75rem;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.social-btns{display:flex;flex-direction:column;gap:.6rem;}
+.btn-social{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .2s;}
+.btn-social:hover{border-color:var(--purple);background:rgba(124,58,237,.1);}
+.btn-social svg{width:18px;height:18px;flex-shrink:0;}
+.auth-switch{text-align:center;margin-top:1rem;font-size:.8rem;color:var(--dim);}
+.auth-switch span{color:var(--pl);cursor:pointer;font-weight:600;}
+
+/* WALLET PAGE */
+.wallet-page{padding-top:60px;min-height:100vh;}
+.wallet-inner{max-width:800px;margin:0 auto;padding:2rem;}
+.wallet-card{background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(225,29,72,.15));border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:2rem;text-align:center;}
+.wallet-balance-label{font-size:.8rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem;}
+.wallet-balance{font-family:'Cinzel Decorative',serif;font-size:2.5rem;color:var(--gold);}
+.nap-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.nap-tab{flex:1;min-width:80px;padding:9px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--dim);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s;text-transform:uppercase;}
+.nap-tab.active{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:var(--glow);}
+.nap-form{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;}
+.nap-form h3{font-weight:700;margin-bottom:1rem;color:var(--pl);}
+.bank-info{background:var(--bg3);border-radius:8px;padding:1rem;margin-bottom:1rem;}
+.bank-info-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.bank-info-row:last-child{border:none;}
+.bank-key{font-size:.8rem;color:var(--dim);}
+.bank-val{font-weight:700;color:var(--text);}
+.copy-btn{background:var(--purple);color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:.7rem;cursor:pointer;}
+.history-list{display:flex;flex-direction:column;gap:.75rem;}
+.history-item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;display:flex;align-items:center;justify-content:space-between;}
+.history-left{display:flex;flex-direction:column;gap:2px;}
+.history-type{font-weight:700;font-size:.9rem;}
+.history-time{font-size:.75rem;color:var(--dim);}
+.history-amount{font-family:'Cinzel Decorative',serif;font-size:1rem;}
+.history-amount.plus{color:var(--green);}
+.history-amount.minus{color:var(--rl);}
+
+/* ADMIN */
+.admin-layout{display:flex;min-height:100vh;padding-top:60px;}
+.sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);padding:1.25rem 0;position:fixed;top:60px;bottom:0;left:0;overflow-y:auto;}
+.sb-section{padding:0 .75rem;margin-bottom:1.25rem;}
+.sb-label{font-size:.65rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase;padding:0 .5rem;margin-bottom:.4rem;}
+.sb-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;color:var(--dim);cursor:pointer;transition:all .2s;font-weight:600;font-size:.9rem;margin-bottom:2px;}
+.sb-item:hover,.sb-item.active{background:rgba(124,58,237,.15);color:var(--pl);}
+.sb-item.active{border-left:3px solid var(--purple);}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:10px;}
+.admin-main{margin-left:220px;flex:1;padding:2rem;}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem;}
+.admin-header h2{font-family:'Cinzel Decorative',serif;font-size:1.3rem;background:linear-gradient(135deg,var(--pl),var(--rl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stats-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.1rem;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--red));}
+.sc-icon{font-size:1.4rem;margin-bottom:.4rem;}
+.sc-num{font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:var(--pl);}
+.sc-label{font-size:.75rem;color:var(--dim);}
+.admin-panel{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:1.5rem;overflow-x:auto;}
+.panel-header{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.1rem;border-bottom:1px solid var(--border);}
+.panel-title{font-weight:700;font-size:.95rem;letter-spacing:1px;}
+table{width:100%;border-collapse:collapse;min-width:600px;}
+th{text-align:left;padding:9px 1rem;font-size:.7rem;color:var(--dim);letter-spacing:1px;text-transform:uppercase;background:var(--bg3);border-bottom:1px solid var(--border);}
+td{padding:10px 1rem;font-size:.85rem;border-bottom:1px solid rgba(124,58,237,.08);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(124,58,237,.04);}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.7rem;font-weight:700;}
+.badge-green{background:rgba(16,185,129,.2);color:#10b981;}
+.badge-red{background:rgba(225,29,72,.2);color:var(--rl);}
+.badge-yellow{background:rgba(245,158,11,.2);color:var(--gold);}
+.badge-purple{background:rgba(124,58,237,.2);color:var(--pl);}
+.badge-gray{background:rgba(100,116,139,.2);color:#94a3b8;}
+.badge-blue{background:rgba(59,130,246,.2);color:#60a5fa;}
+.badge-orange{background:rgba(249,115,22,.2);color:#fb923c;}
+.atab{display:none;}
+.atab.active{display:block;}
+
+/* LIVE NOTIFICATION BAR */
+.live-bar{background:linear-gradient(90deg,rgba(16,185,129,.15),rgba(124,58,237,.15));border-bottom:1px solid rgba(16,185,129,.2);padding:.4rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.78rem;overflow:hidden;}
+.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;flex-shrink:0;animation:pulse 1.5s infinite;}
+.live-text{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:1rem;}
+.overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.75rem;width:100%;max-width:460px;animation:fadeUp .3s ease;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:'Cinzel Decorative',serif;font-size:1rem;margin-bottom:1.1rem;background:linear-gradient(135deg,var(--pl),var(--rl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.modal-footer{display:flex;gap:.6rem;margin-top:1rem;}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--bg2);border:1px solid var(--purple);border-radius:8px;padding:10px 18px;font-size:.85rem;box-shadow:var(--glow);z-index:300;transform:translateY(100px);opacity:0;transition:all .3s;max-width:300px;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.err{border-color:var(--red);box-shadow:var(--glow-r);}
+
+/* USER PANEL */
+.user-panel{display:none;align-items:center;gap:8px;}
+.user-panel.visible{display:flex;}
+.user-nm{font-size:.85rem;font-weight:600;color:var(--pl);}
+
+/* PENDING ALERT */
+.pending-alert{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(124,58,237,.1));border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:.85rem 1rem;margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;font-size:.83rem;cursor:pointer;transition:all .2s;}
+.pending-alert:hover{border-color:var(--gold);}
+
+/* ACC INFO CARD in hamburger */
+.acc-card{background:var(--bg3);border:1px solid rgba(16,185,129,.25);border-radius:10px;padding:.85rem;margin-bottom:.5rem;}
+.acc-card-name{font-weight:700;font-size:.88rem;margin-bottom:.5rem;display:flex;align-items:center;justify-content:space-between;}
+.acc-field{font-size:.8rem;margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.acc-field span{color:var(--dim);}
+.acc-field strong{color:var(--green);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .sidebar{display:none;}
+  .admin-main{margin-left:0;padding:1rem;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goHome()">
+    <div class="logo-k">K</div>
+    <span class="logo-text">KIRU SHOP</span>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="goHome()">Trang chủ</a></li>
+    <li><a onclick="goHome();setTimeout(()=>document.getElementById('products').scrollIntoView({behavior:'smooth'}),100)">Acc Game</a></li>
+    <li><a onclick="requireLogin(()=>showPage('wallet'))">Nạp tiền</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="wallet-chip" id="walletChip" onclick="requireLogin(()=>showPage('wallet'))">
+      💰 <span id="walletDisplay">0đ</span>
+    </div>
+    <div class="user-panel" id="userPanel">
+      <div id="userAv" style="width:30px;height:30px;border-radius:50%;border:2px solid var(--purple);background:linear-gradient(135deg,var(--purple),var(--red));display:flex;align-items:center;justify-content:center;font-size:.75rem;color:#fff;font-weight:700;flex-shrink:0;">👤</div>
+      <span class="user-nm" id="userNm"></span>
+      <button id="adminNavLink" style="display:none;" class="btn btn-red btn-sm" onclick="openAdminAuth()">⚙️ Admin</button>
+      <button class="btn btn-outline btn-sm" onclick="logout()">Đăng xuất</button>
+    </div>
+    <!-- HAMBURGER -->
+    <div style="position:relative">
+      <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleHamburger()">
+        ☰
+        <span class="hamburger-badge" id="hamburgerBadge" style="display:none">0</span>
+      </button>
+      <div class="hamburger-dropdown" id="hamburgerDropdown">
+        <div class="h-section-title">🎮 Acc đã mua</div>
+        <div id="hAccList"><div style="padding:.5rem .75rem;font-size:.8rem;color:var(--dim)">Chưa có acc nào</div></div>
+        <div class="h-divider"></div>
+        <div class="h-section-title">⏳ Đơn đang chờ</div>
+        <div id="hPendingList"><div style="padding:.5rem .75rem;font-size:.8rem;color:var(--dim)">Không có đơn chờ</div></div>
+        <div class="h-divider"></div>
+        <div class="h-item" onclick="requireLogin(()=>showPage('wallet'));closeHamburger()">
+          <span class="h-item-icon">💳</span>
+          <div class="h-item-info"><div class="h-item-name">Ví của tôi</div><div class="h-item-sub" id="hWalletSub">Số dư: 0đ</div></div>
+        </div>
+        <div id="hAdminItem" style="display:none" class="h-item" onclick="openAdminAuth();closeHamburger()">
+          <span class="h-item-icon">⚙️</span>
+          <div class="h-item-info"><div class="h-item-name">Quản trị</div><div class="h-item-sub">Admin panel</div></div>
+        </div>
+        <div class="h-item" onclick="logout();closeHamburger()">
+          <span class="h-item-icon">🚪</span>
+          <div class="h-item-info"><div class="h-item-name">Đăng xuất</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="authBtns" style="display:flex;gap:.5rem">
+      <button class="btn btn-outline btn-sm" onclick="showPage('auth');switchTab('login')">Đăng nhập</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('auth');switchTab('register')">Đăng ký</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HOME ===== -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-badge">⚡ Shop Acc Game Uy Tín Số 1</div>
+    <h1>KIRU SHOP</h1>
+    <p>Mua acc Free Fire, Roblox, Liên Quân giá rẻ, uy tín. Nạp tiền – Mua ngay – Nhận acc tức thì</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary btn-lg" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Mua Acc Ngay</button>
+      <button class="btn btn-gold btn-lg" onclick="requireLogin(()=>showPage('wallet'))">💰 Nạp Tiền</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num" id="heroSold">0+</div><div class="stat-label">Acc đã bán</div></div>
+      <div class="stat"><div class="stat-num">99%</div><div class="stat-label">Hài lòng</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Hỗ trợ</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="section-title">Kho Acc Game</div>
+    <div class="section-sub">— Tất cả acc được kiểm tra kỹ – Giao dịch an toàn –</div>
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="products-grid" id="productGrid"></div>
+  </section>
+</div>
+
+<!-- ===== AUTH ===== -->
+<div id="page-auth" class="page">
+  <div class="auth-page">
+    <div class="auth-box">
+      <div style="text-align:center;margin-bottom:1.2rem">
+        <div style="width:56px;height:56px;border-radius:50%;border:2px solid var(--purple);box-shadow:var(--glow);background:linear-gradient(135deg,var(--purple),var(--red));display:flex;align-items:center;justify-content:center;font-family:'Cinzel Decorative',serif;font-size:1.3rem;color:#fff;font-weight:900;margin:0 auto;">K</div>
+      </div>
+      <div class="auth-title">KIRU SHOP</div>
+      <div class="auth-sub">Đăng nhập để mua acc và quản lý ví tiền</div>
+      <div class="tabs">
+        <button class="tab active" id="tab-login" onclick="switchTab('login')">Đăng nhập</button>
+        <button class="tab" id="tab-register" onclick="switchTab('register')">Đăng ký</button>
+      </div>
+      <div id="form-login">
+        <div class="form-group"><label>Tên đăng nhập / Email</label><input type="text" id="lUser" placeholder="Nhập tài khoản..."></div>
+        <div class="form-group"><label>Mật khẩu</label><input type="password" id="lPass" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <button class="btn btn-primary btn-full" onclick="doLogin()">Đăng nhập</button>
+        <div class="divider">hoặc</div>
+        <div class="social-btns">
+          <button class="btn-social" onclick="socialLogin('Google')">
+            <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Tiếp tục với Google
+          </button>
+          <button class="btn-social" onclick="socialLogin('Facebook')">
+            <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Tiếp tục với Facebook
+          </button>
+        </div>
+        <div class="auth-switch">Chưa có tài khoản? <span onclick="switchTab('register')">Đăng ký ngay</span></div>
+      </div>
+      <div id="form-register" style="display:none">
+        <div class="form-group"><label>Họ và tên</label><input type="text" id="rName" placeholder="Họ tên của bạn..."></div>
+        <div class="form-group"><label>Email</label><input type="email" id="rEmail" placeholder="Email..."></div>
+        <div class="form-group"><label>Tên đăng nhập</label><input type="text" id="rUser" placeholder="Tên đăng nhập..."></div>
+        <div class="form-group"><label>Mật khẩu</label><input type="password" id="rPass" placeholder="Mật khẩu..."></div>
+        <button class="btn btn-primary btn-full" onclick="doRegister()">Tạo tài khoản</button>
+        <div class="divider">hoặc</div>
+        <div class="social-btns">
+          <button class="btn-social" onclick="socialLogin('Google')">
+            <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Đăng ký với Google
+          </button>
+          <button class="btn-social" onclick="socialLogin('Facebook')">
+            <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Đăng ký với Facebook
+          </button>
+        </div>
+        <div class="auth-switch">Đã có tài khoản? <span onclick="switchTab('login')">Đăng nhập</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WALLET ===== -->
+<div id="page-wallet" class="page">
+  <div class="wallet-page">
+    <div class="wallet-inner">
+      <div style="padding-top:1rem">
+        <h2 style="font-family:'Cinzel Decorative',serif;font-size:1.3rem;background:linear-gradient(135deg,var(--pl),var(--rl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1.5rem;">💰 Ví Của Tôi</h2>
+        <!-- PENDING ALERTS -->
+        <div id="pendingAlertsArea"></div>
+        <div class="wallet-card">
+          <div class="wallet-balance-label">Số dư hiện tại</div>
+          <div class="wallet-balance" id="walletBig">0đ</div>
+          <div style="color:var(--dim);font-size:.8rem;margin-top:.4rem" id="walletOwner"></div>
+        </div>
+        <div class="nap-tabs">
+          <button class="nap-tab active" id="ntab-card" onclick="switchNapTab('card')">📱 Thẻ cào</button>
+          <button class="nap-tab" id="ntab-bank" onclick="switchNapTab('bank')">🏦 Ngân hàng</button>
+          <button class="nap-tab" id="ntab-history" onclick="switchNapTab('history')">📋 Lịch sử</button>
+          <button class="nap-tab" id="ntab-orders" onclick="switchNapTab('orders')">🎮 Đã mua</button>
+        </div>
+        <!-- THẺ CÀO -->
+        <div id="nap-card" class="nap-form">
+          <h3>📱 Nạp qua thẻ cào</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Nhà mạng</label>
+              <select id="cardNet"><option>Viettel</option><option>Mobifone</option><option>Vietnamobile</option><option>Gmobile</option></select>
+            </div>
+            <div class="form-group"><label>Mệnh giá</label>
+              <select id="cardAmount">
+                <option value="10000">10.000đ</option><option value="20000">20.000đ</option><option value="50000">50.000đ</option>
+                <option value="100000">100.000đ</option><option value="200000">200.000đ</option><option value="500000">500.000đ</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Số thẻ (Serial)</label><input type="text" id="cardSerial" placeholder="Nhập số serial thẻ..."></div>
+          <div class="form-group"><label>Mã thẻ (PIN)</label><input type="text" id="cardPin" placeholder="Nhập mã PIN thẻ..."></div>
+          <p style="font-size:.78rem;color:var(--dim);margin-bottom:1rem;">⚠️ Sau khi gửi, admin sẽ xác minh và cộng tiền trong vòng 5-15 phút.</p>
+          <button class="btn btn-primary btn-full" onclick="submitCardDeposit()">Gửi yêu cầu nạp thẻ</button>
+        </div>
+        <!-- NGÂN HÀNG -->
+        <div id="nap-bank" class="nap-form" style="display:none">
+          <h3>🏦 Nạp qua ngân hàng</h3>
+          <div class="bank-info">
+            <div class="bank-info-row"><span class="bank-key">Ngân hàng</span><span class="bank-val">MBBank</span></div>
+            <div class="bank-info-row"><span class="bank-key">Chủ tài khoản</span><span class="bank-val">KIRU SHOP</span></div>
+            <div class="bank-info-row"><span class="bank-key">Số tài khoản</span><span class="bank-val">0123456789 <button class="copy-btn" onclick="copyText('0123456789')">Copy</button></span></div>
+            <div class="bank-info-row"><span class="bank-key">Nội dung CK</span><span class="bank-val" id="bankContent"></span></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Số tiền muốn nạp</label><input type="number" id="bankAmount" placeholder="VD: 50000" min="10000"></div>
+            <div class="form-group"><label>Nội dung chuyển khoản</label><input type="text" id="bankNote" readonly></div>
+          </div>
+          <div class="form-group"><label>Ghi chú thêm (nếu có)</label><textarea id="bankExtra" placeholder="Thông tin thêm..."></textarea></div>
+          <p style="font-size:.78rem;color:var(--dim);margin-bottom:1rem;">⚠️ Chuyển khoản đúng nội dung. Admin duyệt trong 5-30 phút.</p>
+          <button class="btn btn-primary btn-full" onclick="submitBankDeposit()">Xác nhận đã chuyển khoản</button>
+        </div>
+        <!-- LỊCH SỬ -->
+        <div id="nap-history" style="display:none"><div class="history-list" id="userHistoryList"></div></div>
+        <!-- ĐÃ MUA -->
+        <div id="nap-orders" style="display:none"><div id="userOrdersList"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN ===== -->
+<div id="page-admin" class="page">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sb-section">
+        <div class="sb-label">Tổng quan</div>
+        <div class="sb-item active" onclick="aTab('dashboard',this)">📊 Dashboard</div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-label">Quản lý</div>
+        <div class="sb-item" onclick="aTab('products',this)">🎮 Sản phẩm</div>
+        <div class="sb-item" onclick="aTab('orders',this)">📦 Đơn hàng <span class="sb-badge" id="pendingOrderBadge" style="display:none"></span></div>
+        <div class="sb-item" onclick="aTab('deposits',this)">💳 Nạp tiền <span class="sb-badge" id="pendingDepBadge" style="display:none"></span></div>
+        <div class="sb-item" onclick="aTab('users',this)">👥 Người dùng</div>
+        <div class="sb-item" onclick="aTab('revenue',this)">💰 Doanh thu</div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-label">Hệ thống</div>
+        <div class="sb-item" onclick="goHome()">🏠 Trang chủ</div>
+        <div class="sb-item" onclick="logout()">🚪 Đăng xuất</div>
+      </div>
+    </aside>
+    <main class="admin-main">
+      <!-- DASHBOARD -->
+      <div id="atab-dashboard" class="atab active">
+        <div class="admin-header">
+          <h2>Dashboard</h2>
+          <span style="color:var(--dim);font-size:.8rem" id="adminWelcome"></span>
+        </div>
+        <!-- PENDING ALERTS IN ADMIN -->
+        <div id="adminPendingAlerts"></div>
+        <div class="stats-cards">
+          <div class="stat-card"><div class="sc-icon">🎮</div><div class="sc-num" id="sc-prods">0</div><div class="sc-label">Sản phẩm</div></div>
+          <div class="stat-card"><div class="sc-icon">📦</div><div class="sc-num" id="sc-orders">0</div><div class="sc-label">Đơn hàng</div></div>
+          <div class="stat-card"><div class="sc-icon">👥</div><div class="sc-num" id="sc-users">0</div><div class="sc-label">Người dùng</div></div>
+          <div class="stat-card"><div class="sc-icon">💰</div><div class="sc-num" id="sc-rev">0đ</div><div class="sc-label">Doanh thu</div></div>
+          <div class="stat-card"><div class="sc-icon">⏳</div><div class="sc-num" id="sc-pending">0</div><div class="sc-label">Chờ duyệt</div></div>
+        </div>
+        <div class="admin-panel">
+          <div class="panel-header"><span class="panel-title">⚡ Đơn hàng gần đây</span></div>
+          <table><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Giá</th><th>Trạng thái</th></tr></thead>
+          <tbody id="recentOrdersT"></tbody></table>
+        </div>
+      </div>
+      <!-- PRODUCTS -->
+      <div id="atab-products" class="atab">
+        <div class="admin-header">
+          <h2>Sản phẩm</h2>
+          <button class="btn btn-primary" onclick="openModal('modalAddProd')">+ Thêm acc</button>
+        </div>
+        <div class="admin-panel">
+          <table><thead><tr><th>Tên acc</th><th>Game</th><th>Danh mục</th><th>Giá</th><th>TK / MK</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+          <tbody id="adminProdT"></tbody></table>
+        </div>
+      </div>
+      <!-- ORDERS -->
+      <div id="atab-orders" class="atab">
+        <div class="admin-header"><h2>Đơn hàng</h2></div>
+        <div class="admin-panel">
+          <table><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Giá</th><th>TK / MK Acc</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+          <tbody id="adminOrderT"></tbody></table>
+        </div>
+      </div>
+      <!-- DEPOSITS -->
+      <div id="atab-deposits" class="atab">
+        <div class="admin-header"><h2>Yêu cầu nạp tiền</h2></div>
+        <div class="admin-panel">
+          <table><thead><tr><th>Mã</th><th>Người dùng</th><th>Loại</th><th>Thông tin</th><th>Số tiền</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+          <tbody id="adminDepT"></tbody></table>
+        </div>
+      </div>
+      <!-- USERS -->
+      <div id="atab-users" class="atab">
+        <div class="admin-header"><h2>Người dùng</h2></div>
+        <div class="admin-panel">
+          <table><thead><tr><th>Tên</th><th>Username</th><th>Email</th><th>Số dư</th><th>Vai trò</th><th>Hành động</th></tr></thead>
+          <tbody id="adminUserT"></tbody></table>
+        </div>
+      </div>
+      <!-- REVENUE -->
+      <div id="atab-revenue" class="atab">
+        <div class="admin-header"><h2>Doanh thu</h2></div>
+        <div class="stats-cards">
+          <div class="stat-card"><div class="sc-icon">📅</div><div class="sc-num" id="rev-today">0đ</div><div class="sc-label">Hôm nay</div></div>
+          <div class="stat-card"><div class="sc-icon">📆</div><div class="sc-num" id="rev-month">0đ</div><div class="sc-label">Tháng này</div></div>
+          <div class="stat-card"><div class="sc-icon">💎</div><div class="sc-num" id="rev-total">0đ</div><div class="sc-label">Tổng cộng</div></div>
+          <div class="stat-card"><div class="sc-icon">📥</div><div class="sc-num" id="rev-dep">0đ</div><div class="sc-label">Tổng đã nạp</div></div>
+        </div>
+        <div class="admin-panel" style="margin-top:1.5rem">
+          <div class="panel-header"><span class="panel-title">📋 Lịch sử giao dịch hoàn thành</span></div>
+          <table><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Doanh thu</th><th>Ngày</th></tr></thead>
+          <tbody id="revT"></tbody></table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL ADD PRODUCT -->
+<div class="overlay" id="modalAddProd">
+  <div class="modal">
+    <div class="modal-title">Thêm Acc Game</div>
+    <div class="form-row">
+      <div class="form-group"><label>Tên acc</label><input type="text" id="np-name" placeholder="VD: Acc VIP Full Skin"></div>
+      <div class="form-group"><label>Loại game</label>
+        <select id="np-game" onchange="updateCatOptions()">
+          <option value="Free Fire">🔥 Free Fire</option>
+          <option value="Roblox">🟡 Roblox</option>
+          <option value="Liên Quân">⚔️ Liên Quân</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Danh mục</label>
+      <select id="np-cat"></select>
+    </div>
+    <div class="form-group"><label>Mô tả</label><input type="text" id="np-desc" placeholder="VD: Full skin súng, rank Bạch Kim..."></div>
+    <div class="form-row">
+      <div class="form-group"><label>Giá (đ) — từ 1.000 đến 1.000.000.000</label><input type="number" id="np-price" placeholder="VD: 50000" min="1000" max="1000000000"></div>
+      <div class="form-group"><label>Icon</label><input type="text" id="np-icon" placeholder="🎮" value="🎮"></div>
+    </div>
+    <div style="background:rgba(124,58,237,.1);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:.75rem;">
+      <p style="font-size:.8rem;color:var(--pl);font-weight:700;margin-bottom:.75rem;">🔐 THÔNG TIN ACC (giao sau khi duyệt)</p>
+      <div class="form-group"><label>Tên đăng nhập acc</label><input type="text" id="np-accuser" placeholder="VD: player123@gmail.com"></div>
+      <div class="form-group"><label>Mật khẩu acc</label><input type="text" id="np-accpass" placeholder="VD: mat_khau_123"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('modalAddProd')">Hủy</button>
+      <button class="btn btn-primary" style="flex:1" onclick="addProduct()">Thêm sản phẩm</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BUY -->
+<div class="overlay" id="modalBuy">
+  <div class="modal">
+    <div class="modal-title">Xác nhận mua acc</div>
+    <div id="buyDetail" style="margin-bottom:1rem"></div>
+    <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;padding:.9rem;margin-bottom:.75rem;font-size:.85rem;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.3rem;"><span style="color:var(--dim)">Số dư hiện tại</span><span style="color:var(--gold);font-weight:700" id="buyWallet">0đ</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:.3rem;"><span style="color:var(--dim)">Giá acc</span><span style="color:var(--rl);font-weight:700" id="buyPrice">0đ</span></div>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.05);padding-top:.3rem;"><span style="color:var(--dim)">Số dư còn lại</span><span style="font-weight:700" id="buyRemain">0đ</span></div>
+    </div>
+    <p style="font-size:.78rem;color:var(--dim)">Sau khi mua, admin xét duyệt và giao acc. Xem acc đã mua trong icon ☰ bên tay phải.</p>
+    <div class="modal-footer">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('modalBuy')">Hủy</button>
+      <button class="btn btn-primary" style="flex:1" id="buyConfirmBtn">Xác nhận mua</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ADMIN AUTH -->
+<div class="overlay" id="modalAdminAuth">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-title">🛡️ Xác minh Quản trị</div>
+    <p style="font-size:.8rem;color:var(--dim);margin-bottom:1.2rem;line-height:1.6">Nhập mật khẩu quản trị để vào Admin Panel.</p>
+    <div class="form-group">
+      <label>Mật khẩu quản trị</label>
+      <input type="password" id="adminAuthPass" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter')verifyAdminAuth()">
+    </div>
+    <p id="adminAuthErr" style="font-size:.78rem;color:var(--rl);display:none;margin-bottom:.5rem">❌ Mật khẩu không đúng!</p>
+    <div class="modal-footer">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('modalAdminAuth')">Hủy</button>
+      <button class="btn btn-red" style="flex:1" onclick="verifyAdminAuth()">🔓 Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// LOCALSTORAGE HELPERS
+// ============================================================
+const LS_KEY = 'kirushop_v3';
+
+function saveDB() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(db)); } catch(e) {}
+}
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      // Merge saved data into db defaults
+      if (saved.users) db.users = saved.users;
+      if (saved.products) db.products = saved.products;
+      if (saved.orders) db.orders = saved.orders;
+      if (saved.deposits) db.deposits = saved.deposits;
+      if (saved.transactions) db.transactions = saved.transactions;
+    }
+  } catch(e) {}
+}
+
+// ============================================================
+// DATABASE (in-memory + localStorage)
+// ============================================================
+let db = {
+  users: [
+    { id:1, name:'Admin', username:'admin', password:'admin123', email:'admin@kirushop.vn', role:'admin', wallet:999999999999, created:'2025-01-01' }
+  ],
+  products: [
+    { id:1, name:'Acc 10K Siêu Rẻ', game:'Free Fire', cat:'Acc Giá Rẻ', desc:'Acc mới, vài item cơ bản', price:10000, icon:'🌱', accUser:'ff_user001@gmail.com', accPass:'pass_001', status:'available' },
+    { id:2, name:'Acc 50K Xịn', game:'Free Fire', cat:'Acc Trung Cấp', desc:'3 skin súng đẹp, rank Vàng', price:50000, icon:'⚔️', accUser:'ff_user002@gmail.com', accPass:'pass_002', status:'available' },
+    { id:3, name:'Acc 100K VIP', game:'Free Fire', cat:'Acc VIP', desc:'Full skin súng, rank Bạch Kim', price:100000, icon:'💎', accUser:'ff_user003@gmail.com', accPass:'pass_003', status:'available' },
+    { id:4, name:'Acc 200K Full Skin', game:'Free Fire', cat:'Acc Full Skin', desc:'Full skin + trang phục hiếm', price:200000, icon:'👑', accUser:'ff_user004@gmail.com', accPass:'pass_004', status:'available' },
+    { id:5, name:'Acc Rank Heroic', game:'Free Fire', cat:'Acc Rank Cao', desc:'Rank Heroic, full BP season', price:300000, icon:'🏆', accUser:'ff_user005@gmail.com', accPass:'pass_005', status:'available' },
+    { id:6, name:'Roblox 1000 Robux', game:'Roblox', cat:'Robux', desc:'Acc có sẵn 1000 Robux', price:80000, icon:'🟡', accUser:'roblox001@gmail.com', accPass:'rob_pass_001', status:'available' },
+    { id:7, name:'Roblox Premium Acc', game:'Roblox', cat:'Acc Premium', desc:'Acc Roblox Premium nhiều item', price:150000, icon:'⭐', accUser:'roblox002@gmail.com', accPass:'rob_pass_002', status:'available' },
+    { id:8, name:'Liên Quân Rank Kim Cương', game:'Liên Quân', cat:'Acc Rank Cao', desc:'Rank Kim Cương, nhiều tướng skin', price:120000, icon:'💍', accUser:'lq001@gmail.com', accPass:'lq_pass_001', status:'available' },
+    { id:9, name:'Liên Quân Full Tướng', game:'Liên Quân', cat:'Acc Full Tướng', desc:'Full tướng, nhiều skin xịn', price:250000, icon:'⚔️', accUser:'lq002@gmail.com', accPass:'lq_pass_002', status:'available' },
+  ],
+  orders: [],
+  deposits: [],
+  transactions: []
+};
+
+// Game categories
+const GAME_CATS = {
+  'Free Fire': ['Acc Giá Rẻ','Acc Trung Cấp','Acc VIP','Acc Full Skin','Acc Rank Cao','Vòng Quay KC'],
+  'Roblox': ['Robux','Acc Premium','Acc Rare Item','Acc Thường'],
+  'Liên Quân': ['Acc Rank Cao','Acc Full Tướng','Acc VIP','Acc Giá Rẻ','Acc Skin Hiếm']
+};
+
+const GAME_ICONS_MAP = { 'Free Fire':'🔥', 'Roblox':'🟡', 'Liên Quân':'⚔️' };
+const GAME_BADGE_COLORS = { 'Free Fire':'badge-red', 'Roblox':'badge-yellow', 'Liên Quân':'badge-blue' };
+
+loadDB();
+// Make sure admin wallet stays unlimited
+const adminU = db.users.find(u => u.username === 'admin');
+if (adminU) adminU.wallet = 999999999999;
+
+let cur = null;
+let buyProdId = null;
+let curCat = 'all';
+let curGame = 'all';
+let autoRefreshInterval = null;
+
+// ============================================================
+// UTILS
+// ============================================================
+const fmt = n => Number(n).toLocaleString('vi-VN') + 'đ';
+const uid = () => Math.random().toString(36).substr(2,6).toUpperCase();
+const now = () => new Date().toLocaleString('vi-VN');
+
+function toast(msg, err=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (err ? ' err' : '');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 3200);
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function copyText(t) { navigator.clipboard.writeText(t).catch(()=>{}); toast('✅ Đã copy: ' + t); }
+function requireLogin(fn) { if (!cur) { toast('⚠️ Đăng nhập để tiếp tục!', true); showPage('auth'); return; } fn(); }
+
+function openAdminAuth() {
+  if (!cur || cur.role !== 'admin') { toast('⚠️ Không có quyền!', true); return; }
+  document.getElementById('adminAuthPass').value = '';
+  document.getElementById('adminAuthErr').style.display = 'none';
+  openModal('modalAdminAuth');
+  setTimeout(() => document.getElementById('adminAuthPass').focus(), 100);
+}
+function verifyAdminAuth() {
+  const pass = document.getElementById('adminAuthPass').value;
+  if (pass === 'lienquan') {
+    closeModal('modalAdminAuth');
+    showPage('admin');
+  } else {
+    document.getElementById('adminAuthErr').style.display = 'block';
+    document.getElementById('adminAuthPass').value = '';
+  }
+}
+
+// Close hamburger when clicking outside
+document.addEventListener('click', (e) => {
+  const hBtn = document.getElementById('hamburgerBtn');
+  const hDrop = document.getElementById('hamburgerDropdown');
+  if (!hBtn.contains(e.target) && !hDrop.contains(e.target)) {
+    hDrop.classList.remove('open');
+  }
+});
+
+function toggleHamburger() {
+  const d = document.getElementById('hamburgerDropdown');
+  d.classList.toggle('open');
+  if (d.classList.contains('open')) renderHamburger();
+}
+function closeHamburger() {
+  document.getElementById('hamburgerDropdown').classList.remove('open');
+}
+
+function renderHamburger() {
+  if (!cur) return;
+  // Wallet sub
+  document.getElementById('hWalletSub').textContent = 'Số dư: ' + fmt(cur.wallet);
+  // Acc list (completed orders)
+  const completedOrders = db.orders.filter(o => o.userId === cur.id && o.status === 'completed');
+  const hAccList = document.getElementById('hAccList');
+  if (completedOrders.length === 0) {
+    hAccList.innerHTML = '<div style="padding:.5rem .75rem;font-size:.8rem;color:var(--dim)">Chưa có acc nào</div>';
+  } else {
+    hAccList.innerHTML = completedOrders.map(o => {
+      const prod = db.products.find(p => p.id === o.productId);
+      if (!prod) return '';
+      return `<div class="acc-card">
+        <div class="acc-card-name">
+          <span>${prod.icon} ${prod.name}</span>
+          <span class="h-item-badge">${prod.game}</span>
+        </div>
+        <div class="acc-field"><span>📧 TK:</span> <strong>${prod.accUser}</strong> <button class="copy-btn" onclick="copyText('${prod.accUser}')">Copy</button></div>
+        <div class="acc-field"><span>🔑 MK:</span> <strong>${prod.accPass}</strong> <button class="copy-btn" onclick="copyText('${prod.accPass}')">Copy</button></div>
+        <p style="font-size:.68rem;color:var(--rl);margin-top:.4rem">⚠️ Đổi mật khẩu ngay!</p>
+      </div>`;
+    }).join('');
+  }
+  // Pending orders
+  const pendingOrders = db.orders.filter(o => o.userId === cur.id && o.status === 'pending');
+  const hPendingList = document.getElementById('hPendingList');
+  if (pendingOrders.length === 0) {
+    hPendingList.innerHTML = '<div style="padding:.5rem .75rem;font-size:.8rem;color:var(--dim)">Không có đơn chờ</div>';
+  } else {
+    hPendingList.innerHTML = pendingOrders.map(o => `
+      <div class="h-item" style="cursor:default">
+        <span class="h-item-icon">⏳</span>
+        <div class="h-item-info">
+          <div class="h-item-name">${o.productName}</div>
+          <div class="h-item-sub">${o.id} · ${fmt(o.price)}</div>
+        </div>
+        <span class="h-item-badge pending">Chờ</span>
+      </div>`).join('');
+  }
+  // Badge count
+  const total = completedOrders.length + pendingOrders.length;
+  const badge = document.getElementById('hamburgerBadge');
+  if (total > 0) { badge.textContent = total; badge.style.display = ''; }
+  else badge.style.display = 'none';
+}
+
+function updateHamburgerBadge() {
+  if (!cur) return;
+  const completedOrders = db.orders.filter(o => o.userId === cur.id && o.status === 'completed');
+  const pendingOrders = db.orders.filter(o => o.userId === cur.id && o.status === 'pending');
+  const total = completedOrders.length + pendingOrders.length;
+  const badge = document.getElementById('hamburgerBadge');
+  if (total > 0) { badge.textContent = total; badge.style.display = ''; }
+  else badge.style.display = 'none';
+}
+
+// ============================================================
+// AUTO REFRESH — checks every 15s for new approved items
+// ============================================================
+function startAutoRefresh() {
+  if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+  autoRefreshInterval = setInterval(() => {
+    if (!cur) return;
+    const user = db.users.find(u => u.id === cur.id);
+    if (user && user.wallet !== cur.wallet) {
+      cur.wallet = user.wallet;
+      updateWalletDisplay();
+      toast('💰 Số dư ví đã được cập nhật!');
+    }
+    updateHamburgerBadge();
+    renderPendingAlerts();
+    if (document.getElementById('page-admin').classList.contains('active')) {
+      updateAdminBadges();
+    }
+  }, 15000);
+}
+
+function stopAutoRefresh() { if (autoRefreshInterval) clearInterval(autoRefreshInterval); }
+
+// ============================================================
+// PENDING ALERTS (shown on wallet page)
+// ============================================================
+function renderPendingAlerts() {
+  if (!cur) return;
+  const area = document.getElementById('pendingAlertsArea');
+  if (!area) return;
+  const pendDeps = db.deposits.filter(d => d.userId === cur.id && d.status === 'pending');
+  const pendOrds = db.orders.filter(o => o.userId === cur.id && o.status === 'pending');
+  let html = '';
+  if (pendDeps.length > 0) {
+    html += `<div class="pending-alert" onclick="switchNapTab('history')">
+      <span style="font-size:1.2rem">⏳</span>
+      <div>
+        <div style="font-weight:700;color:var(--gold)">Có ${pendDeps.length} yêu cầu nạp tiền đang chờ duyệt</div>
+        <div style="font-size:.75rem;color:var(--dim)">Tổng: ${fmt(pendDeps.reduce((s,d)=>s+d.amount,0))} · Click để xem lịch sử</div>
+      </div>
+    </div>`;
+  }
+  if (pendOrds.length > 0) {
+    html += `<div class="pending-alert" onclick="switchNapTab('orders')">
+      <span style="font-size:1.2rem">🎮</span>
+      <div>
+        <div style="font-weight:700;color:var(--pl)">Có ${pendOrds.length} đơn hàng đang chờ admin duyệt</div>
+        <div style="font-size:.75rem;color:var(--dim)">Click để xem đơn hàng · Acc sẽ hiện trong icon ☰ khi được duyệt</div>
+      </div>
+    </div>`;
+  }
+  area.innerHTML = html;
+}
+
+// ============================================================
+// ADMIN PENDING ALERTS
+// ============================================================
+function renderAdminPendingAlerts() {
+  const area = document.getElementById('adminPendingAlerts');
+  if (!area) return;
+  const pendOrds = db.orders.filter(o => o.status === 'pending').length;
+  const pendDeps = db.deposits.filter(d => d.status === 'pending').length;
+  let html = '';
+  if (pendOrds > 0) {
+    html += `<div class="pending-alert" onclick="aTab('orders',null)">
+      <span style="font-size:1.2rem">📦</span>
+      <div><div style="font-weight:700;color:var(--gold)">${pendOrds} đơn hàng chờ duyệt</div><div style="font-size:.75rem;color:var(--dim)">Click để vào tab Đơn hàng</div></div>
+    </div>`;
+  }
+  if (pendDeps > 0) {
+    html += `<div class="pending-alert" onclick="aTab('deposits',null)">
+      <span style="font-size:1.2rem">💳</span>
+      <div><div style="font-weight:700;color:var(--pl)">${pendDeps} yêu cầu nạp tiền chờ duyệt</div><div style="font-size:.75rem;color:var(--dim)">Click để vào tab Nạp tiền</div></div>
+    </div>`;
+  }
+  area.innerHTML = html;
+}
+
+// ============================================================
+// PAGE NAV
+// ============================================================
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  if (p === 'home') { renderGameTabs(); renderProducts(); }
+  if (p === 'wallet') { if (!cur) { showPage('auth'); return; } renderWallet(); }
+  if (p === 'admin') {
+    if (!cur || cur.role !== 'admin') { toast('⚠️ Không có quyền!', true); showPage('home'); return; }
+    renderAllAdmin();
+  }
+  window.scrollTo(0,0);
+}
+function goHome() { showPage('home'); }
+
+// ============================================================
+// AUTH
+// ============================================================
+function switchTab(t) {
+  document.getElementById('form-login').style.display = t === 'login' ? 'block' : 'none';
+  document.getElementById('form-register').style.display = t === 'register' ? 'block' : 'none';
+  document.getElementById('tab-login').classList.toggle('active', t === 'login');
+  document.getElementById('tab-register').classList.toggle('active', t === 'register');
+}
+function doLogin() {
+  const u = document.getElementById('lUser').value.trim();
+  const p = document.getElementById('lPass').value;
+  if (!u || !p) { toast('⚠️ Nhập đầy đủ!', true); return; }
+  const user = db.users.find(x => (x.username === u || x.email === u) && x.password === p);
+  if (!user) { toast('❌ Sai tài khoản hoặc mật khẩu!', true); return; }
+  loginOk(user);
+}
+function doRegister() {
+  const name = document.getElementById('rName').value.trim();
+  const email = document.getElementById('rEmail').value.trim();
+  const username = document.getElementById('rUser').value.trim();
+  const pass = document.getElementById('rPass').value;
+  if (!name || !email || !username || !pass) { toast('⚠️ Nhập đầy đủ!', true); return; }
+  if (db.users.find(u => u.username === username)) { toast('❌ Tên đăng nhập đã tồn tại!', true); return; }
+  if (db.users.find(u => u.email === email)) { toast('❌ Email đã được dùng!', true); return; }
+  const user = { id: Date.now(), name, username, password: pass, email, role: 'user', wallet: 0, created: new Date().toISOString().split('T')[0] };
+  db.users.push(user);
+  saveDB();
+  loginOk(user);
+}
+function socialLogin(provider) {
+  const user = { id: Date.now(), name: 'User_' + uid(), username: provider.toLowerCase() + uid(), password:'', email: provider.toLowerCase() + uid() + '@social.com', role:'user', wallet:0, created: new Date().toISOString().split('T')[0] };
+  db.users.push(user);
+  saveDB();
+  loginOk(user);
+}
+function loginOk(user) {
+  cur = user;
+  document.getElementById('userPanel').classList.add('visible');
+  document.getElementById('authBtns').style.display = 'none';
+  document.getElementById('userNm').textContent = user.name;
+  document.getElementById('userAv').textContent = user.name.charAt(0).toUpperCase();
+  document.getElementById('walletChip').classList.add('show');
+  document.getElementById('hamburgerBtn').classList.add('show');
+  if (user.role === 'admin') {
+    document.getElementById('adminNavLink').style.display = '';
+    document.getElementById('hAdminItem').style.display = '';
+  }
+  updateWalletDisplay();
+  updateHamburgerBadge();
+  startAutoRefresh();
+  toast('🎉 Chào mừng, ' + user.name + '!');
+  showPage('home');
+}
+function logout() {
+  stopAutoRefresh();
+  cur = null;
+  document.getElementById('userPanel').classList.remove('visible');
+  document.getElementById('authBtns').style.display = 'flex';
+  document.getElementById('adminNavLink').style.display = 'none';
+  document.getElementById('hAdminItem').style.display = 'none';
+  document.getElementById('walletChip').classList.remove('show');
+  document.getElementById('hamburgerBtn').classList.remove('show');
+  document.getElementById('hamburgerBadge').style.display = 'none';
+  toast('👋 Đã đăng xuất!');
+  showPage('home');
+}
+function updateWalletDisplay() {
+  if (!cur) return;
+  const u = db.users.find(x => x.id === cur.id);
+  if (u) cur.wallet = u.wallet;
+  const isAdmin = cur.role === 'admin';
+  const display = isAdmin ? '∞' : fmt(cur.wallet);
+  document.getElementById('walletDisplay').textContent = display;
+  document.getElementById('walletBig').textContent = isAdmin ? '∞ (Vô hạn)' : fmt(cur.wallet);
+  document.getElementById('walletOwner').textContent = cur.name + (isAdmin ? ' · Admin' : '');
+}
+
+// ============================================================
+// PRODUCTS
+// ============================================================
+const ALL_GAMES = ['all', 'Free Fire', 'Roblox', 'Liên Quân'];
+
+function renderGameTabs() {
+  const ct = document.getElementById('catTabs');
+  ct.innerHTML = ALL_GAMES.map(g => {
+    const label = g === 'all' ? '🎯 Tất cả' : GAME_ICONS_MAP[g] + ' ' + g;
+    return `<button class="cat-tab${g===curGame?' active':''}" onclick="filterGame('${g}')">${label}</button>`;
+  }).join('');
+}
+function filterGame(g) { curGame = g; renderGameTabs(); renderProducts(); }
+function renderProducts() {
+  let prods = db.products.filter(p => p.status !== 'hidden');
+  if (curGame !== 'all') prods = prods.filter(p => p.game === curGame);
+  const soldCount = db.orders.filter(o => o.status === 'completed').length;
+  document.getElementById('heroSold').textContent = soldCount + '+';
+  document.getElementById('productGrid').innerHTML = prods.map(p => {
+    const isSold = p.status === 'sold';
+    const gameBadge = GAME_BADGE_COLORS[p.game] || 'badge-gray';
+    return `<div class="product-card${isSold?' sold':''}">
+      ${p.price >= 100000 ? '<div class="prod-badge hot">HOT</div>' : ''}
+      ${isSold ? '<div class="prod-badge sold-b">ĐÃ BÁN</div>' : ''}
+      <div class="prod-img">${p.icon}</div>
+      <div class="prod-body">
+        <div style="display:flex;gap:.4rem;margin-bottom:.25rem;flex-wrap:wrap">
+          <span class="badge ${gameBadge}" style="font-size:.62rem">${GAME_ICONS_MAP[p.game]||''} ${p.game}</span>
+          <div class="prod-cat">${p.cat}</div>
+        </div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-desc">${p.desc}</div>
+        <div class="prod-footer">
+          <div class="prod-price">${fmt(p.price)}</div>
+          <button class="btn btn-red btn-sm" onclick="openBuy(${p.id})" ${isSold?'disabled':''}>
+            ${isSold ? 'Hết hàng' : 'Mua ngay'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('') || '<p style="color:var(--dim);text-align:center;padding:2rem;grid-column:1/-1">Không có sản phẩm trong danh mục này</p>';
+}
+
+function openBuy(id) {
+  if (!cur) { toast('⚠️ Đăng nhập để mua!', true); showPage('auth'); return; }
+  const p = db.products.find(x => x.id === id);
+  if (!p || p.status === 'sold') { toast('❌ Acc này đã bán!', true); return; }
+  buyProdId = id;
+  const isAdmin = cur.role === 'admin';
+  document.getElementById('buyDetail').innerHTML = `
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+      <div style="font-size:2.5rem">${p.icon}</div>
+      <div>
+        <div style="font-weight:700">${p.name}</div>
+        <div style="font-size:.8rem;color:var(--dim)">${p.game} · ${p.cat}</div>
+      </div>
+    </div>
+    <div style="font-size:.83rem;color:var(--dim);margin-bottom:.5rem">${p.desc}</div>`;
+  document.getElementById('buyWallet').textContent = isAdmin ? '∞' : fmt(cur.wallet);
+  document.getElementById('buyPrice').textContent = fmt(p.price);
+  const remain = isAdmin ? 999999999 : cur.wallet - p.price;
+  document.getElementById('buyRemain').textContent = isAdmin ? '∞' : fmt(Math.max(0, remain));
+  document.getElementById('buyRemain').style.color = (!isAdmin && remain < 0) ? 'var(--rl)' : 'var(--green)';
+  document.getElementById('buyConfirmBtn').onclick = confirmBuy;
+  openModal('modalBuy');
+}
+
+function confirmBuy() {
+  const p = db.products.find(x => x.id === buyProdId);
+  if (!p) return;
+  const user = db.users.find(u => u.id === cur.id);
+  const isAdmin = cur.role === 'admin';
+  if (!isAdmin && user.wallet < p.price) { toast('❌ Số dư không đủ! Hãy nạp thêm.', true); closeModal('modalBuy'); showPage('wallet'); return; }
+  if (!isAdmin) { user.wallet -= p.price; cur.wallet = user.wallet; }
+  const order = { id: 'KS' + uid(), userId: cur.id, userName: cur.name, productId: p.id, productName: p.name, price: p.price, game: p.game, status: 'pending', date: now() };
+  db.orders.push(order);
+  if (!isAdmin) db.transactions.push({ userId: cur.id, type: 'buy', desc: 'Mua acc: ' + p.name, amount: -p.price, date: now() });
+  saveDB();
+  updateWalletDisplay();
+  updateHamburgerBadge();
+  closeModal('modalBuy');
+  toast('✅ Đặt mua thành công! Mã đơn: ' + order.id + '. Xem trong icon ☰ góc phải.');
+}
+
+// ============================================================
+// WALLET
+// ============================================================
+function renderWallet() {
+  if (!cur) return;
+  updateWalletDisplay();
+  const note = 'KIRU ' + cur.username;
+  document.getElementById('bankContent').textContent = note;
+  document.getElementById('bankNote').value = note;
+  renderPendingAlerts();
+  renderUserHistory();
+}
+function switchNapTab(t) {
+  ['card','bank','history','orders'].forEach(x => {
+    document.getElementById('nap-'+x).style.display = x === t ? 'block' : 'none';
+    document.getElementById('ntab-'+x).classList.toggle('active', x === t);
+  });
+  if (t === 'history') renderUserHistory();
+  if (t === 'orders') renderUserOrders();
+}
+function submitCardDeposit() {
+  if (!cur) { toast('⚠️ Đăng nhập trước!', true); return; }
+  const net = document.getElementById('cardNet').value;
+  const amt = parseInt(document.getElementById('cardAmount').value);
+  const serial = document.getElementById('cardSerial').value.trim();
+  const pin = document.getElementById('cardPin').value.trim();
+  if (!serial || !pin) { toast('⚠️ Nhập đầy đủ số thẻ và mã PIN!', true); return; }
+  const dep = { id: 'NAP'+uid(), userId: cur.id, userName: cur.name, type:'card', info: net + ' | Serial: ' + serial + ' | PIN: ' + pin, amount: amt, status:'pending', date: now() };
+  db.deposits.push(dep);
+  saveDB();
+  toast('✅ Đã gửi yêu cầu nạp thẻ ' + fmt(amt) + '! Admin đang xử lý...');
+  document.getElementById('cardSerial').value = '';
+  document.getElementById('cardPin').value = '';
+  renderPendingAlerts();
+  updateAdminBadges();
+}
+function submitBankDeposit() {
+  if (!cur) { toast('⚠️ Đăng nhập trước!', true); return; }
+  const amt = parseInt(document.getElementById('bankAmount').value);
+  if (!amt || amt < 10000) { toast('⚠️ Số tiền tối thiểu 10.000đ!', true); return; }
+  const dep = { id: 'NAP'+uid(), userId: cur.id, userName: cur.name, type:'bank', info: 'MBBank | Nội dung: ' + document.getElementById('bankNote').value, amount: amt, status:'pending', date: now() };
+  db.deposits.push(dep);
+  saveDB();
+  toast('✅ Đã xác nhận chuyển khoản ' + fmt(amt) + '! Admin đang xử lý...');
+  document.getElementById('bankAmount').value = '';
+  renderPendingAlerts();
+  updateAdminBadges();
+}
+function renderUserHistory() {
+  if (!cur) return;
+  const txs = db.transactions.filter(t => t.userId === cur.id).slice().reverse();
+  const deps = db.deposits.filter(d => d.userId === cur.id).map(d => ({
+    type:'deposit_req', desc:'Nạp tiền (' + (d.type==='card'?'Thẻ cào':'Ngân hàng') + ') – ' + d.id,
+    amount: d.amount, date: d.date, status: d.status
+  })).reverse();
+  const all = [...deps, ...txs];
+  if (all.length === 0) {
+    document.getElementById('userHistoryList').innerHTML = '<p style="color:var(--dim);text-align:center;padding:2rem">Chưa có giao dịch nào</p>';
+    return;
+  }
+  document.getElementById('userHistoryList').innerHTML = all.map(item => {
+    const isPlus = ['deposit','refund','admin_add','deposit_req'].includes(item.type);
+    const statusBadge = item.status ? `| <span class="badge badge-${item.status==='approved'||item.status==='completed'?'green':item.status==='pending'?'yellow':'red'}">${item.status==='approved'||item.status==='completed'?'Hoàn thành':item.status==='pending'?'Chờ duyệt':'Từ chối'}</span>` : '';
+    return `<div class="history-item">
+      <div class="history-left">
+        <div class="history-type">${item.desc}</div>
+        <div class="history-time">${item.date} ${statusBadge}</div>
+      </div>
+      <div class="history-amount ${isPlus?'plus':'minus'}">${isPlus?'+':'-'}${fmt(Math.abs(item.amount))}</div>
+    </div>`;
+  }).join('');
+}
+function renderUserOrders() {
+  if (!cur) return;
+  const orders = db.orders.filter(o => o.userId === cur.id).slice().reverse();
+  if (orders.length === 0) {
+    document.getElementById('userOrdersList').innerHTML = '<p style="color:var(--dim);text-align:center;padding:2rem">Bạn chưa mua acc nào</p>';
+    return;
+  }
+  document.getElementById('userOrdersList').innerHTML = orders.map(o => {
+    const prod = db.products.find(p => p.id === o.productId);
+    const isDone = o.status === 'completed';
+    const isRejected = o.status === 'rejected';
+    return `<div style="background:var(--bg2);border:1px solid ${isDone?'rgba(16,185,129,.3)':isRejected?'rgba(225,29,72,.3)':'var(--border)'};border-radius:12px;padding:1rem;margin-bottom:.75rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;flex-wrap:wrap;gap:.5rem">
+        <div>
+          <div style="font-weight:700;font-size:.95rem">${o.productName}</div>
+          <div style="font-size:.75rem;color:var(--dim)">${o.id} · ${o.date} · ${o.game||''}</div>
+        </div>
+        <span class="badge ${isDone?'badge-green':isRejected?'badge-red':'badge-yellow'}">${isDone?'✅ Đã giao':isRejected?'❌ Từ chối':'⏳ Chờ duyệt'}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <span style="color:var(--gold);font-weight:700;font-family:'Cinzel Decorative',serif;font-size:.9rem">${fmt(o.price)}</span>
+        ${isRejected ? '<span style="font-size:.78rem;color:var(--rl)">Tiền đã được hoàn lại</span>' : ''}
+        ${isDone ? '<span style="font-size:.78rem;color:var(--green)">✅ Xem TK/MK trong icon ☰ góc phải nav</span>' : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function aTab(t, el) {
+  document.querySelectorAll('.atab').forEach(x => x.classList.remove('active'));
+  document.getElementById('atab-'+t).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(x => x.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (t==='dashboard') { renderDashStats(); renderRecentOrders(); renderAdminPendingAlerts(); }
+  if (t==='products') renderAdminProds();
+  if (t==='orders') renderAdminOrders();
+  if (t==='deposits') renderAdminDeposits();
+  if (t==='users') renderAdminUsers();
+  if (t==='revenue') renderRevenue();
+}
+function renderAllAdmin() {
+  document.getElementById('adminWelcome').textContent = 'Xin chào, ' + cur.name;
+  renderDashStats();
+  renderRecentOrders();
+  renderAdminPendingAlerts();
+  renderAdminProds();
+  renderAdminOrders();
+  renderAdminDeposits();
+  renderAdminUsers();
+  updateAdminBadges();
+}
+function updateAdminBadges() {
+  const po = db.orders.filter(o => o.status === 'pending').length;
+  const pd = db.deposits.filter(d => d.status === 'pending').length;
+  const ob = document.getElementById('pendingOrderBadge');
+  const db2 = document.getElementById('pendingDepBadge');
+  if (ob) { ob.textContent = po; ob.style.display = po ? '' : 'none'; }
+  if (db2) { db2.textContent = pd; db2.style.display = pd ? '' : 'none'; }
+}
+function renderDashStats() {
+  document.getElementById('sc-prods').textContent = db.products.length;
+  document.getElementById('sc-orders').textContent = db.orders.length;
+  document.getElementById('sc-users').textContent = db.users.length;
+  const rev = db.orders.filter(o=>o.status==='completed').reduce((s,o)=>s+o.price,0);
+  document.getElementById('sc-rev').textContent = fmt(rev);
+  document.getElementById('sc-pending').textContent = db.orders.filter(o=>o.status==='pending').length + db.deposits.filter(d=>d.status==='pending').length;
+  updateAdminBadges();
+}
+function renderRecentOrders() {
+  document.getElementById('recentOrdersT').innerHTML = db.orders.slice(-6).reverse().map(o => `<tr>
+    <td><span style="color:var(--pl);font-weight:700">${o.id}</span></td>
+    <td>${o.userName}</td>
+    <td>${o.productName} <span class="badge badge-gray" style="font-size:.6rem">${o.game||''}</span></td>
+    <td style="color:var(--gold)">${fmt(o.price)}</td>
+    <td><span class="badge ${o.status==='completed'?'badge-green':o.status==='pending'?'badge-yellow':'badge-red'}">${o.status==='completed'?'Hoàn thành':o.status==='pending'?'Chờ duyệt':'Từ chối'}</span></td>
+  </tr>`).join('') || '<tr><td colspan="5" style="color:var(--dim);text-align:center">Chưa có đơn hàng</td></tr>';
+}
+
+// Cat options for add product modal
+function updateCatOptions() {
+  const game = document.getElementById('np-game').value;
+  const cats = GAME_CATS[game] || ['Khác'];
+  document.getElementById('np-cat').innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+}
+
+function addProduct() {
+  const name = document.getElementById('np-name').value.trim();
+  const game = document.getElementById('np-game').value;
+  const cat = document.getElementById('np-cat').value;
+  const desc = document.getElementById('np-desc').value.trim();
+  const price = parseInt(document.getElementById('np-price').value);
+  const icon = document.getElementById('np-icon').value || GAME_ICONS_MAP[game] || '🎮';
+  const accUser = document.getElementById('np-accuser').value.trim();
+  const accPass = document.getElementById('np-accpass').value.trim();
+  if (!name || !price || !accUser || !accPass) { toast('⚠️ Nhập đầy đủ!', true); return; }
+  if (price < 1000 || price > 1000000000) { toast('⚠️ Giá phải từ 1.000đ đến 1.000.000.000đ!', true); return; }
+  db.products.push({ id: Date.now(), name, game, cat, desc, price, icon, accUser, accPass, status:'available' });
+  saveDB();
+  closeModal('modalAddProd');
+  renderAdminProds();
+  renderDashStats();
+  renderProducts();
+  toast('✅ Đã thêm: ' + name);
+  ['np-name','np-desc','np-price','np-accuser','np-accpass'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('np-icon').value = '🎮';
+}
+
+function toggleProdStatus(id) {
+  const p = db.products.find(x => x.id === id);
+  if (p) { p.status = p.status === 'available' ? 'hidden' : 'available'; saveDB(); }
+  renderAdminProds();
+  renderProducts();
+}
+function deleteProd(id) {
+  db.products = db.products.filter(p => p.id !== id);
+  saveDB();
+  renderAdminProds();
+  renderDashStats();
+  renderProducts();
+  toast('🗑️ Đã xoá!');
+}
+function renderAdminProds() {
+  document.getElementById('adminProdT').innerHTML = db.products.map(p => `<tr>
+    <td>${p.icon} ${p.name}</td>
+    <td><span class="badge ${GAME_BADGE_COLORS[p.game]||'badge-gray'}" style="font-size:.65rem">${p.game}</span></td>
+    <td><span class="badge badge-purple" style="font-size:.62rem">${p.cat}</span></td>
+    <td style="color:var(--gold)">${fmt(p.price)}</td>
+    <td style="font-size:.75rem"><div style="color:var(--pl)">${p.accUser}</div><div style="color:var(--dim)">${p.accPass}</div></td>
+    <td><span class="badge ${p.status==='available'?'badge-green':p.status==='hidden'?'badge-yellow':'badge-gray'}">${p.status==='available'?'Còn hàng':p.status==='hidden'?'Đang ẩn':'Đã bán'}</span></td>
+    <td style="display:flex;gap:.4rem;flex-wrap:wrap">
+      ${p.status!=='sold'?`<button class="btn btn-outline btn-sm" onclick="toggleProdStatus(${p.id})">${p.status==='available'?'Ẩn':'Hiện'}</button>`:''}
+      <button class="btn btn-red btn-sm" onclick="deleteProd(${p.id})">Xoá</button>
+    </td>
+  </tr>`).join('') || '<tr><td colspan="7" style="color:var(--dim);text-align:center">Chưa có sản phẩm</td></tr>';
+}
+
+function approveOrder(oid) {
+  const order = db.orders.find(o => o.id === oid);
+  if (!order) return;
+  const prod = db.products.find(p => p.id === order.productId);
+  if (!prod) return;
+  order.status = 'completed';
+  prod.status = 'sold';
+  db.transactions.push({ userId: null, type:'revenue', desc:'Doanh thu đơn '+oid, amount: order.price, date: now() });
+  saveDB();
+  renderAdminOrders();
+  renderDashStats();
+  renderAdminProds();
+  renderProducts();
+  renderAdminPendingAlerts();
+  toast('✅ Đã duyệt đơn ' + oid + ' cho ' + order.userName + '. User xem acc trong icon ☰.');
+}
+function rejectOrder(oid) {
+  const order = db.orders.find(o => o.id === oid);
+  if (!order) return;
+  order.status = 'rejected';
+  const user = db.users.find(u => u.id === order.userId);
+  if (user && cur.role !== 'admin') {
+    user.wallet += order.price;
+    db.transactions.push({ userId: user.id, type:'refund', desc:'Hoàn tiền đơn '+oid, amount: order.price, date: now() });
+    if (cur && cur.id === user.id) { cur.wallet = user.wallet; updateWalletDisplay(); }
+  } else if (user) {
+    // Refund for regular users even when admin rejects
+    if (user.role !== 'admin') {
+      user.wallet += order.price;
+      db.transactions.push({ userId: user.id, type:'refund', desc:'Hoàn tiền đơn '+oid, amount: order.price, date: now() });
+    }
+  }
+  const prod = db.products.find(p => p.id === order.productId);
+  if (prod && prod.status !== 'sold') prod.status = 'available';
+  saveDB();
+  renderAdminOrders();
+  renderAdminProds();
+  renderProducts();
+  renderDashStats();
+  renderAdminPendingAlerts();
+  toast('❌ Đã từ chối đơn ' + oid + ' – Hoàn tiền cho ' + order.userName);
+}
+function renderAdminOrders() {
+  document.getElementById('adminOrderT').innerHTML = db.orders.slice().reverse().map(o => {
+    const prod = db.products.find(p => p.id === o.productId);
+    return `<tr>
+      <td><span style="color:var(--pl);font-weight:700">${o.id}</span><br><span style="font-size:.7rem;color:var(--dim)">${o.date}</span></td>
+      <td><span style="font-weight:600">${o.userName}</span></td>
+      <td>${o.productName}<br><span class="badge ${GAME_BADGE_COLORS[o.game]||'badge-gray'}" style="font-size:.6rem">${o.game||''}</span></td>
+      <td style="color:var(--gold);font-weight:700">${fmt(o.price)}</td>
+      <td style="font-size:.75rem">
+        ${prod ? `<div style="color:var(--pl)">📧 ${prod.accUser}</div><div style="color:var(--dim)">🔑 ${prod.accPass}</div>` : '<span style="color:var(--dim)">–</span>'}
+      </td>
+      <td><span class="badge ${o.status==='completed'?'badge-green':o.status==='pending'?'badge-yellow':'badge-red'}">${o.status==='completed'?'Đã giao':o.status==='pending'?'Chờ duyệt':'Từ chối'}</span></td>
+      <td style="display:flex;gap:.4rem;flex-wrap:wrap">
+        ${o.status==='pending' ? `
+          <button class="btn btn-green btn-sm" onclick="approveOrder('${o.id}')">✅ Duyệt</button>
+          <button class="btn btn-red btn-sm" onclick="rejectOrder('${o.id}')">❌ Từ chối</button>
+        ` : o.status==='completed' ? '<span style="color:var(--green);font-size:.8rem">✔ Đã giao</span>' : '<span style="color:var(--rl);font-size:.8rem">✘ Từ chối</span>'}
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7" style="color:var(--dim);text-align:center;padding:1.5rem">Chưa có đơn hàng</td></tr>';
+  updateAdminBadges();
+}
+
+function approveDeposit(did) {
+  const dep = db.deposits.find(d => d.id === did);
+  if (!dep) return;
+  dep.status = 'approved';
+  const user = db.users.find(u => u.id === dep.userId);
+  if (user) {
+    user.wallet += dep.amount;
+    db.transactions.push({ userId: user.id, type:'deposit', desc:'Nạp tiền (' + (dep.type==='card'?'Thẻ cào':'Ngân hàng') + ') – ' + dep.id, amount: dep.amount, date: now() });
+    if (cur && cur.id === user.id) { cur.wallet = user.wallet; updateWalletDisplay(); }
+  }
+  saveDB();
+  renderAdminDeposits();
+  renderDashStats();
+  renderAdminPendingAlerts();
+  toast('✅ Đã duyệt nạp ' + fmt(dep.amount) + ' cho ' + dep.userName);
+}
+function rejectDeposit(did) {
+  const dep = db.deposits.find(d => d.id === did);
+  if (!dep) return;
+  dep.status = 'rejected';
+  saveDB();
+  renderAdminDeposits();
+  updateAdminBadges();
+  renderAdminPendingAlerts();
+  toast('❌ Đã từ chối nạp tiền ' + dep.id);
+}
+function renderAdminDeposits() {
+  document.getElementById('adminDepT').innerHTML = db.deposits.slice().reverse().map(d => `<tr>
+    <td><span style="color:var(--pl);font-weight:700">${d.id}</span><br><span style="font-size:.7rem;color:var(--dim)">${d.date}</span></td>
+    <td><span style="font-weight:600">${d.userName}</span></td>
+    <td><span class="badge ${d.type==='card'?'badge-purple':'badge-yellow'}">${d.type==='card'?'📱 Thẻ cào':'🏦 Ngân hàng'}</span></td>
+    <td style="font-size:.75rem;color:var(--dim);max-width:180px">${d.info}</td>
+    <td style="color:var(--gold);font-weight:700">${fmt(d.amount)}</td>
+    <td><span class="badge ${d.status==='approved'?'badge-green':d.status==='pending'?'badge-yellow':'badge-red'}">${d.status==='approved'?'✔ Đã duyệt':d.status==='pending'?'⏳ Chờ':'✘ Từ chối'}</span></td>
+    <td style="display:flex;gap:.4rem;flex-wrap:wrap">
+      ${d.status==='pending' ? `
+        <button class="btn btn-green btn-sm" onclick="approveDeposit('${d.id}')">✅ +${fmt(d.amount)}</button>
+        <button class="btn btn-red btn-sm" onclick="rejectDeposit('${d.id}')">❌</button>
+      ` : d.status==='approved' ? `<span style="color:var(--green);font-size:.8rem">✔ Đã cộng</span>` : `<span style="color:var(--rl);font-size:.8rem">✘ Từ chối</span>`}
+    </td>
+  </tr>`).join('') || '<tr><td colspan="7" style="color:var(--dim);text-align:center;padding:1.5rem">Chưa có yêu cầu nạp</td></tr>';
+  updateAdminBadges();
+}
+
+function renderAdminUsers() {
+  document.getElementById('adminUserT').innerHTML = db.users.map(u => `<tr>
+    <td><span style="font-weight:700">${u.name}</span></td>
+    <td style="color:var(--dim)">${u.username}</td>
+    <td style="color:var(--dim);font-size:.8rem">${u.email}</td>
+    <td style="color:var(--gold);font-weight:700">${u.role==='admin'?'∞':fmt(u.wallet)}</td>
+    <td><span class="badge ${u.role==='admin'?'badge-purple':'badge-green'}">${u.role==='admin'?'👑 Admin':'👤 User'}</span></td>
+    <td style="display:flex;gap:.4rem;flex-wrap:wrap">
+      ${u.role!=='admin'?`
+        <button class="btn btn-green btn-sm" onclick="adjustWallet(${u.id},1)">+ Tiền</button>
+        <button class="btn btn-red btn-sm" onclick="adjustWallet(${u.id},-1)">− Tiền</button>
+        <button class="btn btn-outline btn-sm" onclick="deleteUser(${u.id})">🗑️</button>
+      `:'<span style="color:var(--pl);font-size:.8rem">∞ Vô hạn</span>'}
+    </td>
+  </tr>`).join('');
+}
+function adjustWallet(uid2, direction) {
+  const user = db.users.find(u => u.id === uid2);
+  if (!user) return;
+  const label = direction > 0 ? 'Cộng' : 'Trừ';
+  const amt = parseInt(prompt(`${label} bao nhiêu tiền cho ${user.name}?`) || '0');
+  if (!amt || amt <= 0) return;
+  const finalAmt = direction > 0 ? amt : -amt;
+  if (direction < 0 && user.wallet < amt) { toast('⚠️ Số dư không đủ!', true); return; }
+  user.wallet += finalAmt;
+  db.transactions.push({ userId: uid2, type: direction>0?'admin_add':'admin_sub', desc:`Admin ${label.toLowerCase()} tiền thủ công`, amount: finalAmt, date: now() });
+  if (cur && cur.id === uid2) { cur.wallet = user.wallet; updateWalletDisplay(); }
+  saveDB();
+  renderAdminUsers();
+  toast(`${direction>0?'✅':'➖'} Đã ${label.toLowerCase()} ${fmt(amt)} ${direction>0?'cho':'từ'} ${user.name}`);
+}
+function deleteUser(uid2) {
+  db.users = db.users.filter(u => u.id !== uid2);
+  saveDB();
+  renderAdminUsers();
+  renderDashStats();
+  toast('🗑️ Đã xoá người dùng!');
+}
+function renderRevenue() {
+  const completed = db.orders.filter(o => o.status === 'completed');
+  const total = completed.reduce((s,o) => s+o.price, 0);
+  const todayStr = new Date().toLocaleDateString('vi-VN');
+  const todayRev = completed.filter(o => o.date.includes(todayStr)).reduce((s,o) => s+o.price, 0);
+  const totalDep = db.deposits.filter(d => d.status === 'approved').reduce((s,d) => s+d.amount, 0);
+  document.getElementById('rev-today').textContent = fmt(todayRev);
+  document.getElementById('rev-month').textContent = fmt(total);
+  document.getElementById('rev-total').textContent = fmt(total);
+  document.getElementById('rev-dep').textContent = fmt(totalDep);
+  document.getElementById('revT').innerHTML = completed.map(o => `<tr>
+    <td style="color:var(--pl);font-weight:700">${o.id}</td>
+    <td>${o.userName}</td>
+    <td>${o.productName} <span class="badge badge-gray" style="font-size:.6rem">${o.game||''}</span></td>
+    <td style="color:var(--green);font-weight:700">+${fmt(o.price)}</td>
+    <td style="color:var(--dim);font-size:.8rem">${o.date}</td>
+  </tr>`).join('') || '<tr><td colspan="5" style="color:var(--dim);text-align:center">Chưa có doanh thu</td></tr>';
+}
+
+// ============================================================
+// INIT
+// ============================================================
+updateCatOptions(); // init cat select for add product modal
+renderGameTabs();
+renderProducts();
+</script>
+</body>
+</html>
